@@ -1,0 +1,25 @@
+# CMake
+/build/
+/build-*/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+
+# Qt Creator
+*.user
+*.user.*
+.qtcreator/
+
+# macOS
+.DS_Store
+
+# Contact data
+contacts.txt
+contacts.txt.tmp
+
+# Test data
+phonebook_test_data.txt
+phonebook_test_data.txt.tmp
