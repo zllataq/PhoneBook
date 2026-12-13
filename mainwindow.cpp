@@ -24,14 +24,13 @@ void fillFields(QComboBox* combo) {
 }
 }
 
-MainWindow::MainWindow(PhoneBook& book, const QString& storageName, QWidget* parent)
+MainWindow::MainWindow(PhoneBook& book, const QString& /*storageName*/, QWidget* parent)
     : QMainWindow(parent), book_(book) {
     setWindowTitle("PhoneBook — Телефонный справочник");
     resize(1100, 620);
     auto* central = new QWidget(this);
     setCentralWidget(central);
     auto* layout = new QVBoxLayout(central);
-    layout->addWidget(new QLabel("Хранилище: " + storageName, central));
 
     // Два независимых условия поиска объединяются логическим И.
     field1_ = new QComboBox(central);
@@ -41,8 +40,8 @@ MainWindow::MainWindow(PhoneBook& book, const QString& storageName, QWidget* par
     field2_->setCurrentIndex(7); // Email
     query1_ = new QLineEdit(central);
     query2_ = new QLineEdit(central);
-    query1_->setPlaceholderText("Первое условие поиска");
-    query2_->setPlaceholderText("Второе условие (необязательно)");
+    query1_->setPlaceholderText("Поиск контактов");
+    query2_->setPlaceholderText("Дополнительный поиск");
     auto* filters = new QHBoxLayout;
     filters->addWidget(field1_);
     filters->addWidget(query1_, 1);
@@ -65,6 +64,7 @@ MainWindow::MainWindow(PhoneBook& book, const QString& storageName, QWidget* par
     table_ = new QTableWidget(central);
     table_->setColumnCount(headers.size());
     table_->setHorizontalHeaderLabels(headers);
+    table_->setColumnHidden(0, true);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setSelectionMode(QAbstractItemView::SingleSelection);
@@ -134,7 +134,7 @@ void MainWindow::refreshTable() {
     table_->resizeRowsToContents();
     table_->clearSelection();
     if (selected >= 0) table_->selectRow(selected);
-    count_->setText(QString("Показано: %1 из %2").arg(table_->rowCount()).arg(static_cast<qulonglong>(book_.getContacts().size())));
+    count_->setText(QString("Контакты: %1 из %2").arg(table_->rowCount()).arg(static_cast<qulonglong>(book_.getContacts().size())));
     updateActions();
 }
 
